@@ -1,29 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bzero.c                                         :+:      :+:    :+:   */
+/*   test.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 22:28:33 by abouhou           #+#    #+#             */
-/*   Updated: 2026/10/30 21:34:51 by abouhou          ###   ########.fr       */
+/*   Created: 2026/11/26 22:53:14 by abouhou           #+#    #+#             */
+/*   Updated: 2026/11/27 19:55:59 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include <stdio.h>
+#include <stdarg.h>
+#include <limits.h>
+# include <stdlib.h>
+#include "ft_printf.h"
 
-void	ft_bzero(void *s, size_t n)
+int	main(void)
 {
-	size_t	i;
-	char	*ptr;
-
-	i = 0;
-	ptr = (char *)s;
-	if (n == 0)
-		return ;
-	while (i < n)
-	{
-		ptr[i] = 0;
-		i++;
-	}
+	char *s = malloc(INT_MAX);
+	int i;
+	long y = INT_MAX + 1;
+	for ( i = 0; i < y; i++)
+		s[i] = 'a';
+	s[i] = '\0'; 
+	int len = ft_printf("%s", s);
+	printf("%d", len);
+	return (0);
 }

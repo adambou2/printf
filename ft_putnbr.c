@@ -1,21 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
+/*   ft_putnbr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/31 01:12:20 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/06 21:20:34 by abouhou          ###   ########.fr       */
+/*   Created: 2026/11/27 13:00:48 by abouhou           #+#    #+#             */
+/*   Updated: 2026/11/27 13:31:17 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-void	ft_lstadd_front(t_list **lst, t_list *new)
+int	ft_putnbr(int n)
 {
-	if (!lst || !new)
-		return ;
-	new->next = *lst;
-	*lst = new;
+	char	save;
+	long	nb;
+	int 	count;
+	int 	ret;
+
+	ret = 0;
+	count = 0;
+	nb = n;
+	if (nb < 0)
+	{
+		count += write(1, "-", 1);
+		nb = -nb;
+	}
+	if (nb >= 10)
+	{
+		ret = ft_putnbr(nb / 10);
+		if (ret == -1)
+			return (-1);
+		count += ret;
+	}
+	save = nb % 10 + '0';
+	if (ft_putchar(save) == -1)
+		return (-1);
+	return (count + 1);
 }

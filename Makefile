@@ -1,8 +1,9 @@
 NAME = libftprintf.a
-SRCS = 
+SRCS =  ft_printf.c \
+		ft_putptr.c ft_puthex.c ft_putstr.c ft_putchar.c \
+		ft_putnbr.c ft_unsigned.c
 OBJS = $(SRCS:.c=.o)
-DEPS = libftprintf.h
-LIBFT = libft/libft.a
+DEPS = ft_printf.h
 
 CC = cc
 AR = ar rcs
@@ -10,22 +11,18 @@ CFLAGS = -Wall -Wextra -Werror
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	make -C libft
-	cp $(LIBFT) $(NAME) 
+$(NAME): $(OBJS) 
 	$(AR) $(NAME) $(OBJS)
 
 %.o: %.c $(DEPS)
-	$(CC) $(CFLAGS) -I libft -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	make clean -C libft
 	rm -f $(OBJS)
 
 fclean: clean
-	make fclean -C libft
 	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: clean
+.PHONY: all clean fclean re

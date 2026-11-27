@@ -1,28 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memset.c                                        :+:      :+:    :+:   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 22:43:51 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/06 20:11:30 by abouhou          ###   ########.fr       */
+/*   Created: 2026/11/18 15:56:33 by abouhou           #+#    #+#             */
+/*   Updated: 2026/11/27 15:12:42 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
-void	*ft_memset(void *s, int c, size_t n)
-{
-	size_t	i;
-	char	*ptr;
+# include <stdarg.h>
+# include <unistd.h>
 
-	i = 0;
-	ptr = (char *)s;
-	while (i < n)
-	{
-		ptr[i] = (char)c;
-		i++;
-	}
-	return (s);
-}
+int		ft_printf(const char *format, ...);
+
+int		ft_putptr(void *ptr, char spec);
+int		ft_puthex(unsigned long long num, char spec);
+int		ft_putnbr(int n);
+int		ft_putchar(char c);
+int		ft_putstr(char *str);
+int		ft_unsigned(unsigned int n);
+#endif

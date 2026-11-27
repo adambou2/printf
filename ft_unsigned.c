@@ -1,30 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*   ft_unsigned.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 20:53:42 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/06 20:44:12 by abouhou          ###   ########.fr       */
+/*   Created: 2026/11/27 13:40:23 by abouhou           #+#    #+#             */
+/*   Updated: 2026/11/27 19:54:09 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-void	*ft_calloc(size_t nmemb, size_t size)
+int	ft_unsigned(unsigned int n)
 {
-	void	*ptr;
-	size_t	total;
+	char			save;
+	int 			count;
+	int 			ret;
+	unsigned long	nb;
 
-	if (size == 0 || nmemb == 0)
-		return (malloc(1));
-	if (nmemb > SIZE_MAX / size)
-		return (NULL);
-	total = nmemb * size;
-	ptr = malloc(total);
-	if (!ptr)
-		return (NULL);
-	ft_memset(ptr, 0, total);
-	return (ptr);
+	ret = 0;
+	count = 0;
+	nb = n;
+	if (nb >= 10)
+	{
+		ret = ft_putnbr(nb / 10);
+		if (ret == -1)
+			return (-1);
+		count += ret;
+	}
+	save = nb % 10 + '0';
+	if (ft_putchar(save) == -1)
+		return (-1);
+	return (count + 1);
 }
