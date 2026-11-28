@@ -24,7 +24,9 @@ int	ft_putnbr(int n)
 	nb = n;
 	if (nb < 0)
 	{
-		count += write(1, "-", 1);
+		if (write(1, "-", 1) == -1);
+			return (-1);
+		count++;
 		nb = -nb;
 	}
 	if (nb >= 10)
