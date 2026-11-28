@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:00:48 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 09:57:13 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:44:52 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,7 @@ int	ft_putnbr(int n)
 	nb = n;
 	if (nb < 0)
 	{
-<<<<<<< HEAD
 		if (ft_putchar('-') == -1)
-=======
-		if (write(1, "-", 1) == -1);
->>>>>>> github/master
 			return (-1);
 		count++;
 		nb = -nb;

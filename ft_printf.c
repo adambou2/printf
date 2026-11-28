@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:04:36 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 11:39:39 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:44:24 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	print(va_list arg, char spec)
 		return (ft_puthex(va_arg(arg, unsigned int), spec));
 	else if (spec == '%')
 		return (ft_putchar('%'));
-	return (count);
+	return (0);
 		
 }
 

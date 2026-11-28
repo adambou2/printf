@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 21:56:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 11:16:41 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:44:05 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@ static int	ft_hex(unsigned long num, char *base)
 	int	count;
 	int	ret;
 
-<<<<<<< HEAD
 	count = 0;
-=======
->>>>>>> github/master
 	if (num >= 16)
 	{
 		ret = ft_hex(num / 16, base);
