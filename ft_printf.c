@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:04:36 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 11:44:24 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 13:37:42 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,20 @@
 static int	print(va_list arg, char spec)
 {
 	if (spec == 'c')
-		return(ft_putchar(va_arg(arg, int)));
-	else if (spec == 's')
-		return(ft_putstr(va_arg(arg, char *)));
-	else if (spec == 'p')
-		return(ft_putptr(va_arg(arg, void *), spec));
-	else if (spec == 'd' || spec == 'i')
-		return(ft_putnbr(va_arg(arg, int)));
-	else if (spec == 'u')
-		return(ft_unsigned(va_arg(arg, unsigned int)));
-	else if (spec == 'x' || spec == 'X')
+		return (ft_putchar(va_arg(arg, int)));
+	if (spec == 's')
+		return (ft_putstr(va_arg(arg, char *)));
+	if (spec == 'p')
+		return (ft_putptr(va_arg(arg, void *), spec));
+	if (spec == 'd' || spec == 'i')
+		return (ft_putnbr(va_arg(arg, int)));
+	if (spec == 'u')
+		return (ft_unsigned(va_arg(arg, unsigned int)));
+	if (spec == 'x' || spec == 'X')
 		return (ft_puthex(va_arg(arg, unsigned int), spec));
-	else if (spec == '%')
+	if (spec == '%')
 		return (ft_putchar('%'));
-	return (0);
-		
+	return (ft_putchar('%') + ft_putchar(spec));
 }
 
 int	ft_printf(const char *format, ...)
@@ -45,12 +44,14 @@ int	ft_printf(const char *format, ...)
 	va_start(args, format);
 	while (format[i])
 	{
-		if (format[i] == '%')
+		if (format[i] == '%' && !format[i + 1])
 		{
-			count += print(args, format[++i]);
-			i++;
+			va_end(args);
+			return (-1);
 		}
-		else if (format[i] != '%')
+		if (format[i] == '%' && format[i + 1])
+			count += print(args, format[++i]);
+		else
 			count += ft_putchar(format[i]);
 		i++;
 	}
