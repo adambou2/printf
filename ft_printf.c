@@ -29,8 +29,9 @@ static int	print(va_list arg, char spec)
 		count += ft_unsigned(va_arg(arg, unsigned int));
 	else if (spec == 'x' || spec == 'X')
 		count += ft_puthex(va_arg(arg, unsigned int), spec);
-	return (count);
-		
+	else if (spec == '%')
+			count += ft_putchar('%');
+	return (count);		
 }
 
 int	ft_printf(const char *format, ...)
@@ -39,19 +40,18 @@ int	ft_printf(const char *format, ...)
 	int		i;
 	int		count;
 
+	if (!format[i])
+		return (-1);
 	i = 0;
 	count = 0;
 	va_start(args, format);
 	while (format[i])
 	{
-		if (format[i] == '%')
+		if (format[i] == '%' && format[i])
 		{
-			count += print(args, format[i + 1]);
-			if (format[i + 1] == '%')
-				count += ft_putchar('%');
-			i++;
+			count += print(args, format[++i]);
 		}
-		else
+		else if (format[i] != '%')
 			count += ft_putchar(format[i]);
 		i++;
 	}
