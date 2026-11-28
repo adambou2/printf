@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:00:48 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/27 13:31:17 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 09:57:13 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 int	ft_putnbr(int n)
 {
-	char	save;
 	long	nb;
-	int 	count;
-	int 	ret;
+	int		count;
+	int		ret;
 
-	ret = 0;
 	count = 0;
 	nb = n;
 	if (nb < 0)
 	{
-		count += write(1, "-", 1);
+		if (ft_putchar('-') == -1)
+			return (-1);
+		count++;
 		nb = -nb;
 	}
 	if (nb >= 10)
@@ -34,8 +34,7 @@ int	ft_putnbr(int n)
 			return (-1);
 		count += ret;
 	}
-	save = nb % 10 + '0';
-	if (ft_putchar(save) == -1)
+	if (ft_putchar(nb % 10 + '0') == -1)
 		return (-1);
 	return (count + 1);
 }

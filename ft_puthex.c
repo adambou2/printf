@@ -6,19 +6,18 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 21:56:22 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/27 20:39:58 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:16:41 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_hex(unsigned long long num, char *base)
+static int	ft_hex(unsigned long num, char *base)
 {
 	int	count;
 	int	ret;
 
 	count = 0;
-	ret = 0;
 	if (num >= 16)
 	{
 		ret = ft_hex(num / 16, base);
@@ -31,7 +30,7 @@ static int	ft_hex(unsigned long long num, char *base)
 	return (count + 1);
 }
 
-int	ft_puthex(unsigned long long num, char spec)
+int	ft_puthex(unsigned long num, char spec)
 {
 	if (spec == 'x' || spec == 'p')
 		return (ft_hex(num, "0123456789abcdef"));
