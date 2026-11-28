@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:04:36 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 11:32:09 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 11:39:39 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,9 @@ static int	print(va_list arg, char spec)
 	else if (spec == 'u')
 		return(ft_unsigned(va_arg(arg, unsigned int)));
 	else if (spec == 'x' || spec == 'X')
-		count += ft_puthex(va_arg(arg, unsigned int), spec);
+		return (ft_puthex(va_arg(arg, unsigned int), spec));
+	else if (spec == '%')
+		return (ft_putchar('%'));
 	return (count);
 		
 }
@@ -36,6 +38,8 @@ int	ft_printf(const char *format, ...)
 	int		i;
 	int		count;
 
+	if (!format)
+		return (-1);
 	i = 0;
 	count = 0;
 	va_start(args, format);
@@ -43,9 +47,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			count += print(args, format[i + 1]);
-			if (format[i + 1] == '%')
-				count += ft_putchar('%');
+			count += print(args, format[++i]);
 			i++;
 		}
 		else if (format[i] != '%')
