@@ -16,7 +16,6 @@ int	ft_putptr(void *ptr, char spec)
 {
 	int		count;
 
-	count = 0;
 	if (!ptr)
 		return (ft_putstr("(nil)"));
 	if (ft_putstr("0x") == -1)

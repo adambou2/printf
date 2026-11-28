@@ -22,7 +22,11 @@ int	ft_putnbr(int n)
 	nb = n;
 	if (nb < 0)
 	{
+<<<<<<< HEAD
 		if (ft_putchar('-') == -1)
+=======
+		if (write(1, "-", 1) == -1);
+>>>>>>> github/master
 			return (-1);
 		count++;
 		nb = -nb;

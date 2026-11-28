@@ -17,7 +17,10 @@ static int	ft_hex(unsigned long num, char *base)
 	int	count;
 	int	ret;
 
+<<<<<<< HEAD
 	count = 0;
+=======
+>>>>>>> github/master
 	if (num >= 16)
 	{
 		ret = ft_hex(num / 16, base);
