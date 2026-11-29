@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:40:23 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/28 13:31:24 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/28 14:09:34 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_unsigned(unsigned int n)
 		ret = ft_unsigned(n / 10);
 		if (ret == -1)
 			return (-1);
-		count += ret;
+		count = ret;
 	}
 	if (ft_putchar(n % 10 + '0') == -1)
 		return (-1);
