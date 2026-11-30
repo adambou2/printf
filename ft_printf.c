@@ -6,7 +6,7 @@
 /*   By: abouhou <abouhou@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:04:36 by abouhou           #+#    #+#             */
-/*   Updated: 2026/11/29 19:37:28 by abouhou          ###   ########.fr       */
+/*   Updated: 2026/11/29 21:05:11 by abouhou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	ft_printf(const char *format, ...)
 	va_list	args;
 	int		count;
 	int		ret;
-	
+
 	if (!format)
 		return (-1);
 	count = 0;
